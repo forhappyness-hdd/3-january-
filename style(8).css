@@ -1,0 +1,66 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  color:#fff4e6;background:#2a1240;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+#bg{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(circle at 20% 15%,#5b2a86 0,transparent 45%),
+             radial-gradient(circle at 85% 90%,#b3315f 0,transparent 50%),#2a1240}
+.screen{
+  position:absolute;inset:0;z-index:1;padding:24px;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:18px;
+}
+.screen.active{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+.small{font-size:1rem;letter-spacing:.06em;color:#ffc857;font-style:italic}
+h1{font-size:clamp(2.6rem,14vw,4.6rem);line-height:1;color:#ffc857;font-weight:700}
+h1.big{font-size:clamp(2.2rem,12vw,3.8rem)}
+h2.name{font-size:clamp(1.8rem,9vw,2.8rem);color:#ff7aa5;font-weight:400;font-style:italic}
+.balloons{font-size:2.6rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.date{display:flex;flex-direction:column;align-items:center;line-height:1}
+.date b{font-size:clamp(7rem,38vw,11rem);color:#ffc857}
+.date span{font-size:clamp(2rem,10vw,3rem);color:#fff4e6;font-style:italic}
+.count{font-size:1.2rem;color:#3ad1c2}
+.wish{max-width:32ch;font-size:1.2rem;line-height:1.6}
+
+.btn{
+  margin-top:10px;padding:14px 30px;border:0;border-radius:40px;
+  background:#ffc857;color:#2a1240;font:700 1.05rem Georgia,serif;cursor:pointer;
+}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid #fff4e6;outline-offset:3px}
+
+/* cake */
+.cake{position:relative;width:220px;height:230px;margin:10px 0}
+.plate{position:absolute;bottom:0;left:0;width:100%;height:14px;border-radius:8px;background:#fff4e6}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 4px 4px}
+.l1{bottom:14px;width:200px;height:70px;background:#ff5d8f;border-top:12px solid #fff4e6}
+.l2{bottom:84px;width:140px;height:60px;background:#a78bfa;border-top:12px solid #fff4e6}
+.candle{position:absolute;bottom:144px;left:50%;transform:translateX(-50%);width:10px;height:36px;background:#3ad1c2;border-radius:3px}
+.flame{
+  position:absolute;bottom:182px;left:50%;transform:translateX(-50%);
+  width:24px;height:34px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
+  background:radial-gradient(#fff4e6 20%,#ffc857 60%,#ff7a3d);
+  box-shadow:0 0 22px 8px rgba(255,200,87,.6);cursor:pointer;
+  animation:flick .25s infinite alternate;
+}
+.flame::after{content:"";position:absolute;inset:-14px}
+.flame.off{opacity:0;pointer-events:none;transition:opacity .4s}
+@keyframes flick{to{transform:translateX(-50%) scale(1.08,.94)}}
+
+.dots{position:fixed;bottom:18px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,244,230,.3)}
+.dots i.on{background:#ffc857;width:22px;border-radius:8px}
+
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:3;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .balloons,.flame,.screen.active,.conf{animation:none}
+}
