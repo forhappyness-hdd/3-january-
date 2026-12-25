@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+
+<section class="screen active">
+  <div class="balloons">🎈 🎈 🎈</div>
+  <p class="small">Today is all about</p>
+  <h1>Happy<br>Birthday</h1>
+  <h2 class="name"></h2>
+  <button class="btn next">Open your surprise</button>
+</section>
+
+<section class="screen">
+  <p class="small">A very special date</p>
+  <div class="date"><b>3</b><span>January</span></div>
+  <p class="count">Today is your day 🎂</p>
+  <button class="btn next">Next</button>
+</section>
+
+<section class="screen">
+  <p class="small">A little wish for</p>
+  <h2 class="name"></h2>
+  <p class="wish">May this year bring you more smiles than you can count, more love than you can hold, and every dream you quietly carry in your heart.</p>
+  <button class="btn next">Next</button>
+  <p style="font-size:.85rem;font-style:italic;opacity:.7;margin-top:4px">Made by Sakshi</p>
+</section>
+
+<section class="screen">
+  <p class="small" id="cakeTxt">Make a wish, then tap the flame</p>
+  <div class="cake">
+    <div class="flame" id="flame"></div>
+    <div class="candle"></div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="plate"></div>
+  </div>
+  <button class="btn next" id="cakeNext" hidden>Next</button>
+</section>
+
+<section class="screen">
+  <div class="balloons">🎉 🎁 🎉</div>
+  <h1 class="big">Have a<br>magical year</h1>
+  <h2 class="name"></h2>
+  <p class="wish">Happy Birthday once again!</p>
+  <button class="btn" id="again">Watch again</button>
+  <p style="font-size:.85rem;font-style:italic;opacity:.7;margin-top:4px">Made by Sakshi</p>
+</section>
+
+<div class="dots" id="dots"></div>
+
+<script>
+/* ===== Yahan sirf naam badlo ===== */
+var NAME = "Lakho";
+var DAY = 3, MONTH = 0; /* 3 January */
+/* ================================= */
+
+var screens = document.querySelectorAll('.screen'), cur = 0;
+var dots = document.getElementById('dots');
+document.querySelectorAll('.name').forEach(function(e){ e.textContent = NAME; });
+document.title = "Happy Birthday " + NAME;
+
+screens.forEach(function(){ dots.appendChild(document.createElement('i')); });
+
+function go(n){
+  screens[cur].classList.remove('active');
+  cur = n;
+  screens[cur].classList.add('active');
+  [].forEach.call(dots.children, function(d,i){ d.className = i===cur ? 'on' : ''; });
+  if (n === 4) confetti();
+}
+
+document.querySelectorAll('.next').forEach(function(b){
+  b.onclick = function(){ go(cur+1); };
+});
+document.getElementById('again').onclick = function(){
+  document.getElementById('flame').classList.remove('off');
+  document.getElementById('cakeNext').hidden = true;
+  document.getElementById('cakeTxt').textContent = "Make a wish, then tap the flame";
+  go(0);
+};
+
+/* candle */
+document.getElementById('flame').onclick = function(){
+  this.classList.add('off');
+  document.getElementById('cakeTxt').textContent = "Wish made. Hope it comes true!";
+  document.getElementById('cakeNext').hidden = false;
+  confetti();
+};
+
+/* confetti */
+function confetti(){
+  var c = ['#ff5d8f','#ffc857','#3ad1c2','#fff4e6','#a78bfa'];
+  for (var i=0;i<40;i++){
+    var p = document.createElement('b');
+    p.className = 'conf';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = c[i % c.length];
+    p.style.animationDuration = (2 + Math.random()*2.5) + 's';
+    p.style.animationDelay = (Math.random()*0.6) + 's';
+    document.body.appendChild(p);
+    setTimeout(function(e){ e.remove(); }, 5500, p);
+  }
+}
+
+go(0);
+</script>
+</body>
+</html>
